@@ -1,0 +1,164 @@
+Raw shape: (5000, 11)
+
+First five rows:
+   Loan ID Application Date  ... Loan Status       Profit
+0    30001       2025-01-01  ...    Paid Off    $1,624.82
+1    30002       2025-01-01  ...     Default  -$84,596.43
+2    30003       2025-01-01  ...    Paid Off    $3,214.14
+3    30004       2025-01-01  ...     Default  -$98,131.17
+4    30005       2025-01-01  ...    Paid Off   $14,570.54
+
+[5 rows x 11 columns]
+
+Column information:
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 5000 entries, 0 to 4999
+Data columns (total 11 columns):
+ #   Column            Non-Null Count  Dtype  
+---  ------            --------------  -----  
+ 0   Loan ID           5000 non-null   int64  
+ 1   Application Date  4970 non-null   object 
+ 2   Industry          5000 non-null   object 
+ 3   Region            4872 non-null   object 
+ 4   Loan Amount       5000 non-null   object 
+ 5   Interest Rate     5000 non-null   float64
+ 6   Term Months       5000 non-null   int64  
+ 7   Credit Score      4909 non-null   float64
+ 8   Employees         5000 non-null   int64  
+ 9   Loan Status       5000 non-null   object 
+ 10  Profit            5000 non-null   object 
+dtypes: float64(2), int64(3), object(6)
+memory usage: 429.8+ KB
+
+Missing values:
+Loan ID               0
+Application Date     30
+Industry              0
+Region              128
+Loan Amount           0
+Interest Rate         0
+Term Months           0
+Credit Score         91
+Employees             0
+Loan Status           0
+Profit                0
+dtype: int64
+
+Descriptive summary of raw data:
+             Loan ID Application Date  ... Loan Status     Profit
+count    5000.000000             4970  ...        5000       5000
+unique           NaN              419  ...           4       4952
+top              NaN       2025-03-12  ...     Current  $2,734.51
+freq             NaN               25  ...        3369          3
+mean    32481.847200              NaN  ...         NaN        NaN
+std      1432.929812              NaN  ...         NaN        NaN
+min     30001.000000              NaN  ...         NaN        NaN
+25%     31241.750000              NaN  ...         NaN        NaN
+50%     32481.500000              NaN  ...         NaN        NaN
+75%     33724.250000              NaN  ...         NaN        NaN
+max     34960.000000              NaN  ...         NaN        NaN
+
+[11 rows x 11 columns]
+
+Clean shape: (4910, 12)
+
+Missing values after cleaning:
+loan_id                     0
+application_date            0
+industry                    0
+region                      0
+loan_amount                 0
+interest_rate               0
+term_months                 0
+credit_score                0
+employees                   0
+loan_status                 0
+profit                      0
+credit_score_was_missing    0
+dtype: int64
+
+Industry categories after standardization:
+['Agriculture', 'Construction', 'Healthcare', 'Professional Services', 'Restaurants', 'Retail', 'Technology', 'Transportation']
+
+Loan status categories:
+loan_status
+Current     3304
+Paid Off     685
+Default      512
+Late         409
+Name: count, dtype: Int64
+
+Descriptive stats (clean):
+            loan_id               application_date  ...        month      quarter
+count   4910.000000                           4910  ...  4910.000000  4910.000000
+mean   32479.267210  2025-06-24 00:10:51.079429632  ...     6.261507     2.405703
+min    30001.000000            2025-01-01 00:00:00  ...     1.000000     1.000000
+25%    31238.250000            2025-03-25 00:00:00  ...     3.000000     1.000000
+50%    32483.500000            2025-06-19 00:00:00  ...     6.000000     2.000000
+75%    33715.750000            2025-09-21 00:00:00  ...     9.000000     3.000000
+max    34960.000000            2025-12-31 00:00:00  ...    12.000000     4.000000
+std     1431.648478                            NaN  ...     3.354830     1.109216
+
+[8 rows x 11 columns]
+
+Loan amount by region:
+region
+South Florida      144781000.0
+Tampa Bay          139448000.0
+Central Florida    129656000.0
+North Florida       73715000.0
+Unknown             11038500.0
+Name: loan_amount, dtype: Float64
+
+Profit by loan status:
+             count          sum          mean
+loan_status                                  
+Current       3304  20221372.79   6120.270215
+Default        512 -26894405.32 -52528.135391
+Late           409   2412517.24   5898.575159
+Paid Off       685   3033846.69    4428.97327
+
+BUSINESS QUESTION 1: Default rate by credit score
+credit_score_band  resolved_loans  defaults default_rate
+             ≤599             100        73        73.0%
+          600–649             263       147        55.9%
+          650–699             396       172        43.4%
+          700–749             285        94        33.0%
+             750+             133        22        16.5%
+Finding: The ≤599 group had a 73.0% default rate, compared with 16.5% for the 750+ group.
+
+BUSINESS QUESTION 2: Total recorded profit by industry
+             industry  loans total_profit average_profit profit_margin_pct
+           Technology    603   1920420.64    3184.777181          3.170397
+Professional Services    702   1649215.04    2349.309174          2.315728
+           Healthcare    573   1378169.48    2405.182339           2.27806
+       Transportation    569    239711.81     421.286134          0.431202
+          Agriculture    388   -238451.54    -614.565825          -0.61719
+               Retail    791    -784184.7    -991.383944         -0.953631
+         Construction    605   -835740.94   -1381.389983         -1.381892
+          Restaurants    679  -4555808.39   -6709.585258         -6.563289
+Finding: Technology had the highest total recorded profit ($1,920,420.64), while Restaurants had the largest recorded loss ($-4,555,808.39).
+
+BUSINESS QUESTION 3: Interest rates and recorded profitability by credit score
+credit_score_band  loans average_interest_rate profit_margin_pct
+             ≤599    262                14.37%         -5.759371
+          600–649    875                12.43%           -2.5785
+          650–699   1617                10.53%         -0.603042
+          700–749   1407                 8.65%          1.628001
+             750+    659                 7.19%          1.877967
+Finding: The lowest-score group paid an average rate of 14.37% and had a recorded profit margin of -5.76%. The highest-score group paid 7.19% and had a 1.88% margin.
+
+Clean data saved to: /mnt/data/capstone_finance_complete/data/clean_data.csv
+Charts saved to: /mnt/data/capstone_finance_complete/charts
+Capstone analysis complete.
+
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 718, in _warm_feature_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 509, in _warm_drawing_and_image_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py", line 32861, in bring_to_front
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py", line 764, in __call__
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
+artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.
